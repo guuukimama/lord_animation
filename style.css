@@ -1,0 +1,151 @@
+#tinpoko {
+    transform: 450deg;
+    transform: rotate(219deg);
+    width: fit-content;
+/* spinという名前のアニメーションを、2秒で、等速で、無限に繰り返す */
+    animation: spin 3s linear infinite;
+    animation: spin 3s linear infinite;
+    display: inline-block; /* 回転や移動を正しく適用させるために必要 */
+}
+
+/* 回転アニメーションの定義 */
+@keyframes spin {
+   0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    20% {
+        /* 右下へ */
+        transform: translate(50px, 50px) rotate(90deg);
+    }
+    40% {
+        /* 右上へ */
+        transform: translate(50px, 0px) rotate(-90deg);
+    }
+    60% {
+        /* 下へ */
+        transform: translate(0px, 50px) rotate(90deg);
+    }
+    80% {
+        /* 元の位置の近くへ（つなぎの動き） */
+        transform: translate(0, 0) rotate(-45deg);
+    }
+    100% {
+        /* 最後：0%と全く同じにする */
+        transform: translate(0, 0) rotate(0deg);
+    }
+    
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.parentBox {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.box {
+width: 200px;
+padding: 16px 10px;
+background: orange;
+color: white;
+text-align: center;
+font-weight: bold;
+font-size: 2rem;
+position: relative;
+transform: translateX(-100%);
+box-sizing: border-box;
+transition: all .3s;
+}
+.box.active {
+transform: translateX(10px);
+}
+
+
+.colorPicker {
+    margin: auto;
+    padding: 50px;
+    max-width: 500px;
+    background: white;
+}
+
+/* .lodingWrap {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    inset: 0;
+    background: orange;
+    z-index: 9999;
+}
+.inner {
+    display: flex;
+    gap: 30px;
+}
+.bar01,
+.bar02,
+.bar03
+ {
+    width: 50px;
+    height: 50px;
+    border-radius: 100%;
+    background: white;
+    animation: ;
+} */
+
+.lodingWrap {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    inset: 0;
+    background: orange;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.inner {
+    display: flex;
+    gap: 30px;
+    /* 移動距離を80pxに固定して、右に飛んできた玉を迎え入れる */
+    animation: shift-left 1.2s infinite cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.inner span {
+    width: 50px;
+    height: 50px;
+    border-radius: 100%;
+    background: white;
+}
+
+/* 一番左の丸：ダイナミックジャンプ */
+.bar01 {
+    animation: jump-bounce 1.2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+    transform-origin: bottom;
+}
+
+/* 2つ分右へ飛ばすなら、全体は1つ分(80px)戻せばループが繋がります */
+@keyframes shift-left {
+    0%, 15% { transform: translateX(0); }
+    70%, 100% { transform: translateX(-80px); }
+}
+
+@keyframes jump-bounce {
+    0%, 10% { 
+        transform: translate(0, 0) scale(1, 1); 
+    }
+    15% { 
+        transform: translate(0, 5px) scale(1.2, 0.8); 
+    }
+    45% { 
+        transform: translate(120px, -150px) scale(0.9, 1.1); /* 240pxの半分地点で最高到達点 */
+    }
+    75% { 
+        transform: translate(240px, 0) scale(1, 1); 
+    }
+    80% { 
+        transform: translate(240px, 5px) scale(1.2, 0.7); 
+    }
+    90%, 100% { 
+        transform: translate(240px, 0) scale(1, 1); 
+    }
+}
